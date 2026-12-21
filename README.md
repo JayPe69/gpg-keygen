@@ -1,6 +1,15 @@
 # gpg-keygen
 GPG Key Generator Dockerfile
 
+## Scheduled builds
+
+The Docker image is rebuilt weekly. On scheduled runs, a separate keepalive job
+calls the GitHub API to enable the workflow, using the `actions: write`
+permission. GitHub does not document whether enabling an already active workflow
+resets its inactivity timer, so this does not guarantee uninterrupted scheduled
+runs. If GitHub disables the workflow, the job cannot run to re-enable it;
+re-enable it manually.
+
 ## Usage
 
 ### Basic Usage
